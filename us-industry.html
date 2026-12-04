@@ -1,0 +1,167 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>美國產業關聯圖</title><style>body{margin:0;background:#F7F1EA;color:#3B2F28}@media (prefers-color-scheme:dark){body{background:#1c1713;color:#efe6dc}}.wrap{max-width:1440px;margin:0 auto;padding:20px 16px 40px}h1{font:600 20px -apple-system,"PingFang TC",sans-serif;margin:0 0 6px;color:inherit}</style><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-512.png"><meta name="apple-mobile-web-app-title" content="市場關聯"><meta name="theme-color" content="#7F5539"><style>h1{color:#7F5539 !important;border-bottom:2px solid #C8A27C;padding-bottom:6px;margin-bottom:12px !important}.rm .chips button.on{background:#7F5539 !important;border-color:#7F5539 !important;color:#fff !important}@media (prefers-color-scheme:dark){h1{color:#d4a77f !important}}</style><style>.mmnav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 14px}.mmnav a{display:block;text-align:center;padding:7px 0;border:1px solid #D9C8B4;border-radius:999px;background:#FFFDF9;color:#3B2F28;text-decoration:none;font:15px -apple-system,'PingFang TC',sans-serif;white-space:nowrap}@media (max-width:700px){.mmnav{grid-template-columns:repeat(3,1fr)}.mmnav a{font-size:13px}}.mmnav a.on{background:#7F5539;border-color:#7F5539;color:#fff}@media (prefers-color-scheme:dark){.mmnav a{background:#26201a;border-color:#54473b;color:#efe6dc}.mmnav a.on{background:#d4a77f;border-color:#d4a77f;color:#1c1713}}</style></head><body><div class="wrap"><nav class="mmnav"><a href="index.html">全球市場關聯</a><a href="stock.html">台灣個股關聯</a><a href="industry.html">台灣產業關聯</a><a href="us-stock.html">美國個股關聯</a><a href="us-industry.html" class=on>美國產業關聯</a></nav><h1 style="">美國產業關聯圖</h1><style>
+.rm{--bg:#F7F1EA;--card:#FFFDF9;--ink:#3B2F28;--sub:#7A6A5D;--line:#D9C8B4;--band:#EFE4D6;--up:#c0392b;--dn:#1e8449;--div:#d9822b;--w3:#5C3D2E;--w2:#A68A73;
+--c0:#7F5539;--c1:#B07D4F;--c2:#8A7B5C;--c3:#A26769;--c4:#6B705C; font-family:-apple-system,"PingFang TC",sans-serif;color:var(--ink);font-size:15px;line-height:1.7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-wd-theme="light"]) .rm{--bg:#1c1713;--card:#26201a;--ink:#efe6dc;--sub:#b3a493;--line:#54473b;--band:#2b231c;--up:#ff7b6b;--dn:#5fd38d;--div:#f0b44c;--w3:#efd9c0;--w2:#a68a73;--c0:#d4a77f;--c1:#e0b88c;--c2:#c8b78f;--c3:#d39a9c;--c4:#b4b99f;}}
+:root[data-theme="dark"] .rm,html[data-wd-theme="dark"] .rm{--bg:#1c1713;--card:#26201a;--ink:#efe6dc;--sub:#b3a493;--line:#54473b;--band:#2b231c;--up:#ff7b6b;--dn:#5fd38d;--div:#f0b44c;--w3:#efd9c0;--w2:#a68a73;--c0:#d4a77f;--c1:#e0b88c;--c2:#c8b78f;--c3:#d39a9c;--c4:#b4b99f;}
+.rm *{box-sizing:border-box}
+.rm .how{margin:0 0 6px;color:var(--sub)}
+.rm .chips{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.rm .chips button{flex:0 0 6.5em;font:inherit;font-size:14px;padding:4px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
+.rm .chips button.on{background:var(--c0);color:#fff;border-color:var(--c0)}
+.rm .note{font-size:13px;color:var(--sub);margin:0 0 8px}
+.rm .story{margin:0 0 12px;padding:10px 14px;background:var(--card);border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--c1)}
+.rm .story ol{margin:0;padding-left:1.4em}
+.rm .mapbox{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.rm svg{display:block;min-width:1200px;width:100%;height:auto}
+.rm .legend{font-size:13px;color:var(--sub);margin:6px 2px 0}
+.rm .panel{position:fixed;right:16px;bottom:16px;width:340px;max-width:calc(100vw - 32px);max-height:70vh;overflow:auto;background:var(--card);
+ border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18);display:none;z-index:50}
+.rm .panel.on{display:block}
+.rm .story.concl{padding:12px 16px;border-left-color:var(--c0)}
+.rm .concl h4{font-size:15px;margin:10px 0 4px;color:var(--c1);font-weight:600;border-top:1px dashed var(--line);padding-top:8px}
+.rm .concl h3{font-size:16px;margin:0 0 6px;color:var(--c0)}
+.rm .concl ul{margin:0;padding-left:1.3em}
+.rm .concl li{margin:3px 0}
+.rm .concl .up{color:var(--up)} .rm .concl .dn{color:var(--dn)}
+.rm .story .up,.rm .panel .up{color:var(--up)} .rm .story .dn,.rm .panel .dn{color:var(--dn)}
+.rm.mob svg{min-width:0}
+.rm.mob .edge text{display:none} .rm.mob .edge.hi text{display:block}
+.rm.mob .node.lo rect{fill:var(--band)}
+.rm.mob .chips button{flex:1 1 0}
+.rm.mob .panel{left:12px;right:12px;bottom:12px;width:auto;max-height:55vh}
+.rm.inframe .panel{position:static;width:auto;max-width:none;max-height:none;box-shadow:none;margin-top:10px}
+.rm .panel .x{float:right;border:0;background:none;font-size:20px;line-height:1;color:var(--sub);cursor:pointer}
+.rm .panel h2{font-size:17px;margin:0 0 2px;color:var(--c0)}
+.rm .panel{border-top:4px solid var(--c1)}
+.rm .panel .tag{font-size:13px;color:var(--sub);margin-bottom:8px}
+.rm .panel ul{margin:6px 0 0;padding-left:1.2em}
+.rm .panel .rel{margin-top:10px;font-size:14px}
+.rm .panel .rel b{font-weight:600}
+.rm .colhead{font-size:16px;font-weight:700}
+.rm .bandtxt{font-size:14px;fill:var(--sub);font-weight:600}
+.rm .node rect{fill:var(--card);stroke-width:2}
+.rm .node .n1{font-size:15px;font-weight:600;fill:var(--ink)}
+.rm .node .n2{font-size:13px;fill:var(--sub)}
+.rm .node.up .n2{fill:var(--up)} .rm .node.dn .n2{fill:var(--dn)}
+.rm .node.deep .n1,.rm .node.deep .n2{fill:var(--ink);font-weight:600}
+.rm .node{cursor:pointer}
+.rm .edge path{fill:none;stroke:var(--line);stroke-width:1.6}
+.rm .edge.w3 path{stroke:var(--w3);stroke-width:2.6} .rm .edge.w2 path{stroke:var(--w2);stroke-width:1.8} .rm .edge.w1 path{stroke:var(--line);stroke-width:1.2}
+.rm .edge.w3 text{fill:var(--ink);font-weight:600} .rm .edge.w1 text{opacity:.8}
+.rm .edge.div path{stroke:var(--div);stroke-dasharray:6 4}
+.rm .edge text{font-size:13px;fill:var(--sub);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.rm .edge.div text{fill:var(--div)}
+.rm .dim{opacity:.15}
+.rm .edge.hi path{stroke:var(--ink);stroke-width:2.2}
+.rm .edge.hi.div path{stroke:var(--div)}
+.rm .edge.hi text{fill:var(--ink);font-weight:600}
+.rm .node.sel rect{stroke-width:3.5}
+</style><div class="rm" id="rmf2bced65"><div class="chips"><button data-p="day">當日</button><button data-p="month">當月</button><button data-p="prev">前月</button><button data-p="year">當年度</button></div><p class="note"></p><div class="story concl"><h3>結論</h3><ul></ul><h4>各市場數據</h4><ol></ol></div><div class="mapbox"><svg xmlns="http://www.w3.org/2000/svg"></svg></div><p class="legend">箭頭深粗＝關係重要性高、灰＝中、淺細＝低；橘色虛線＝本期走勢與常態關係背離；數字紅漲綠跌，區塊顏色深淺＝漲跌幅度。點方塊看上下游。</p><div class="panel"></div><script type="application/json">{"cols": ["驅動因子", "原物料與工業", "科技", "消費與通訊", "金融與防禦"], "bands": ["景氣循環", "防禦與利率敏感"], "nodes": [{"id": "oil", "name": "WTI 原油", "sub": "CL=F", "col": 0, "band": 0, "points": []}, {"id": "us10y", "name": "美債 10 年", "sub": "^TNX", "col": 0, "band": 1, "points": []}, {"id": "dxy", "name": "美元指數", "sub": "DX-Y.NYB", "col": 0, "band": 1, "points": []}, {"id": "xle", "name": "能源", "sub": "XLE", "col": 1, "band": 0, "points": []}, {"id": "xlb", "name": "原物料", "sub": "XLB", "col": 1, "band": 0, "points": []}, {"id": "xli", "name": "工業", "sub": "XLI", "col": 1, "band": 0, "points": []}, {"id": "xlu", "name": "公用事業", "sub": "XLU", "col": 1, "band": 1, "points": []}, {"id": "smh", "name": "半導體", "sub": "SMH", "col": 2, "band": 0, "points": []}, {"id": "xlk", "name": "資訊科技", "sub": "XLK", "col": 2, "band": 0, "points": []}, {"id": "igv", "name": "軟體", "sub": "IGV", "col": 2, "band": 0, "points": []}, {"id": "xlc", "name": "通訊服務", "sub": "XLC", "col": 3, "band": 0, "points": []}, {"id": "xly", "name": "非必需消費", "sub": "XLY", "col": 3, "band": 0, "points": []}, {"id": "xlp", "name": "必需消費", "sub": "XLP", "col": 3, "band": 1, "points": []}, {"id": "itb", "name": "住宅營建", "sub": "ITB", "col": 3, "band": 1, "points": []}, {"id": "xlf", "name": "金融", "sub": "XLF", "col": 4, "band": 0, "points": []}, {"id": "kre", "name": "區域銀行", "sub": "KRE", "col": 4, "band": 0, "points": []}, {"id": "xlv", "name": "醫療保健", "sub": "XLV", "col": 4, "band": 1, "points": []}, {"id": "xlre", "name": "不動產", "sub": "XLRE", "col": 4, "band": 1, "points": []}], "edges": [{"a": "oil", "b": "xle", "label": "油價", "w": 3}, {"a": "oil", "b": "xly", "label": "消費成本", "w": 1}, {"a": "dxy", "b": "xlb", "label": "原物料計價", "w": 1}, {"a": "dxy", "b": "xlk", "label": "海外營收", "w": 1}, {"a": "us10y", "b": "itb", "label": "房貸利率", "w": 3}, {"a": "us10y", "b": "xlre", "label": "資金成本", "w": 2}, {"a": "us10y", "b": "igv", "label": "折現壓力", "w": 2}, {"a": "us10y", "b": "xlf", "label": "利差", "w": 2}, {"a": "xlf", "b": "kre", "label": "銀行", "w": 2}, {"a": "xlc", "b": "smh", "label": "AI 資本支出", "w": 3}, {"a": "smh", "b": "xlk", "label": "權值帶動", "w": 3}, {"a": "smh", "b": "xlu", "label": "電力需求", "w": 2}, {"a": "smh", "b": "xli", "label": "資料中心建置", "w": 1}, {"a": "igv", "b": "xlk", "label": "軟體權重", "w": 1}, {"a": "itb", "b": "xly", "label": "家居消費", "w": 1}, {"a": "xlp", "b": "xlv", "label": "防禦輪動", "w": 1}], "periods": [{"key": "day", "label": "當日", "short": "當日", "note": "當日：12/03 收盤，對前一交易日", "sub": {"oil": "-3%", "us10y": "0bp", "dxy": "+0.2%", "xle": "-1%", "xlb": "+1%", "xli": "+0.8%", "xlu": "+0.3%", "smh": "+3%", "xlk": "+2%", "igv": "+2%", "xlc": "-2%", "xly": "-0.5%", "xlp": "0%", "itb": "+0.1%", "xlf": "-1%", "kre": "-2%", "xlv": "-0.7%", "xlre": "+0.2%"}, "cls": {"oil": "dn", "dxy": "up", "xle": "dn", "xlb": "up", "xli": "up", "xlu": "up", "smh": "up", "xlk": "up", "igv": "up", "xlc": "dn", "xly": "dn", "itb": "up", "xlf": "dn", "kre": "dn", "xlv": "dn", "xlre": "up"}, "points": {"oil": ["原油期貨近月", "12/03 收 84.36", "當日 -3%、當月 +2%、前月 -21%、當年度 +47%"], "us10y": ["10 年期公債殖利率", "12/03 收 5.08%", "當日 0bp、當月 +15bp、前月 -1bp、當年度 +91bp"], "dxy": ["美元兌一籃子貨幣", "12/03 收 105.04", "當日 +0.2%、當月 +0.6%、前月 +2%、當年度 +7%"], "xle": ["能源類股 ETF（XLE）", "12/03 收 62.83", "當日 -1%、當月 +1.0%、前月 -11%、當年度 +41%"], "xlb": ["原物料類股 ETF（XLB）", "12/03 收 52.20", "當日 +1%、當月 +0.7%、前月 -2%、當年度 +15%"], "xli": ["工業類股 ETF（XLI）", "12/03 收 172.30", "當日 +0.8%、當月 +3%、前月 -0.3%、當年度 +11%"], "xlu": ["公用事業類股 ETF（XLU），含電力", "12/03 收 44.65", "當日 +0.3%、當月 +3%、前月 +0.3%、當年度 +5%"], "smh": ["半導體 ETF（SMH）", "12/03 收 469.17", "當日 +3%、當月 +4%、前月 -14%、當年度 +30%"], "xlk": ["資訊科技類股 ETF（XLK）", "12/03 收 167.09", "當日 +2%、當月 +3%、前月 -10%、當年度 +16%"], "igv": ["軟體 ETF（IGV）", "12/03 收 102.25", "當日 +2%、當月 +4%、前月 -5%、當年度 -3%"], "xlc": ["通訊服務類股 ETF（XLC），含 Alphabet、Meta", "12/03 收 108.63", "當日 -2%、當月 -0.6%、前月 +9%、當年度 -8%"], "xly": ["非必需消費類股 ETF（XLY）", "12/03 收 120.77", "當日 -0.5%、當月 +0.4%、前月 +4%、當年度 +1%"], "xlp": ["必需消費類股 ETF（XLP）", "12/03 收 91.70", "當日 0%、當月 +0.5%、前月 +2%、當年度 +18%"], "itb": ["住宅營建 ETF（ITB）", "12/03 收 94.63", "當日 +0.1%、當月 -2%、前月 +4%、當年度 -2%"], "xlf": ["金融類股 ETF（XLF）", "12/03 收 56.60", "當日 -1%、當月 -0.5%、前月 +0.6%、當年度 +3%"], "kre": ["區域銀行 ETF（KRE）", "12/03 收 67.02", "當日 -2%、當月 -3%、前月 -4%、當年度 +3%"], "xlv": ["醫療保健類股 ETF（XLV）", "12/03 收 182.52", "當日 -0.7%、當月 -0.4%、前月 -0.8%、當年度 +18%"], "xlre": ["不動產類股 ETF（XLRE）", "12/03 收 43.89", "當日 +0.2%、當月 +0.5%、前月 +1%、當年度 +9%"]}, "edge": {"oil>xle": "ok", "oil>xly": "div", "dxy>xlb": "ok", "dxy>xlk": "div", "xlf>kre": "ok", "xlc>smh": "div", "smh>xlk": "ok", "smh>xlu": "ok", "smh>xli": "ok", "igv>xlk": "ok", "itb>xly": "ok"}, "conclusion": ["當日美債 10 年 0bp、原油 -3%、美元指數 +0.2%", "半導體 +3%、資訊科技 +2%、軟體 +2%；金融 -1%、不動產 +0.2%", "漲幅前三：半導體 +3%、軟體 +2%、資訊科技 +2%", "跌幅前三：WTI 原油 -3%、區域銀行 -2%、通訊服務 -2%", "背離：WTI 原油 -3% 與 非必需消費 -0.5%（消費成本）；美元指數 +0.2% 與 資訊科技 +2%（海外營收）；通訊服務 -2% 與 半導體 +3%（AI 資本支出）"], "story": ["AI 主線：通訊服務 -2% → 半導體 +3% → 資訊科技 +2%，帶動公用事業 +0.3%、工業 +0.8%", "利率：美債 10 年 0bp，對住宅營建 +0.1%、不動產 +0.2%、軟體 +2% 為反向，對金融 -1% 為同向", "油價：原油 -3% → 能源 -1%；非必需消費 -0.5%", "美元：美元指數 +0.2%，原物料 +1%", "防禦：必需消費 0%、醫療保健 -0.7%；區域銀行 -2%"]}, {"key": "month", "label": "當月", "short": "當月", "note": "當月：12 月以來（對 11 月底收盤）", "sub": {"oil": "+2%", "us10y": "+15bp", "dxy": "+0.6%", "xle": "+1.0%", "xlb": "+0.7%", "xli": "+3%", "xlu": "+3%", "smh": "+4%", "xlk": "+3%", "igv": "+4%", "xlc": "-0.6%", "xly": "+0.4%", "xlp": "+0.5%", "itb": "-2%", "xlf": "-0.5%", "kre": "-3%", "xlv": "-0.4%", "xlre": "+0.5%"}, "cls": {"oil": "up", "us10y": "up", "dxy": "up", "xle": "up", "xlb": "up", "xli": "up", "xlu": "up", "smh": "up", "xlk": "up", "igv": "up", "xlc": "dn", "xly": "up", "xlp": "up", "itb": "dn", "xlf": "dn", "kre": "dn", "xlv": "dn", "xlre": "up"}, "points": {"oil": ["原油期貨近月", "12/03 收 84.36", "當日 -3%、當月 +2%、前月 -21%、當年度 +47%"], "us10y": ["10 年期公債殖利率", "12/03 收 5.08%", "當日 0bp、當月 +15bp、前月 -1bp、當年度 +91bp"], "dxy": ["美元兌一籃子貨幣", "12/03 收 105.04", "當日 +0.2%、當月 +0.6%、前月 +2%、當年度 +7%"], "xle": ["能源類股 ETF（XLE）", "12/03 收 62.83", "當日 -1%、當月 +1.0%、前月 -11%、當年度 +41%"], "xlb": ["原物料類股 ETF（XLB）", "12/03 收 52.20", "當日 +1%、當月 +0.7%、前月 -2%、當年度 +15%"], "xli": ["工業類股 ETF（XLI）", "12/03 收 172.30", "當日 +0.8%、當月 +3%、前月 -0.3%、當年度 +11%"], "xlu": ["公用事業類股 ETF（XLU），含電力", "12/03 收 44.65", "當日 +0.3%、當月 +3%、前月 +0.3%、當年度 +5%"], "smh": ["半導體 ETF（SMH）", "12/03 收 469.17", "當日 +3%、當月 +4%、前月 -14%、當年度 +30%"], "xlk": ["資訊科技類股 ETF（XLK）", "12/03 收 167.09", "當日 +2%、當月 +3%、前月 -10%、當年度 +16%"], "igv": ["軟體 ETF（IGV）", "12/03 收 102.25", "當日 +2%、當月 +4%、前月 -5%、當年度 -3%"], "xlc": ["通訊服務類股 ETF（XLC），含 Alphabet、Meta", "12/03 收 108.63", "當日 -2%、當月 -0.6%、前月 +9%、當年度 -8%"], "xly": ["非必需消費類股 ETF（XLY）", "12/03 收 120.77", "當日 -0.5%、當月 +0.4%、前月 +4%、當年度 +1%"], "xlp": ["必需消費類股 ETF（XLP）", "12/03 收 91.70", "當日 0%、當月 +0.5%、前月 +2%、當年度 +18%"], "itb": ["住宅營建 ETF（ITB）", "12/03 收 94.63", "當日 +0.1%、當月 -2%、前月 +4%、當年度 -2%"], "xlf": ["金融類股 ETF（XLF）", "12/03 收 56.60", "當日 -1%、當月 -0.5%、前月 +0.6%、當年度 +3%"], "kre": ["區域銀行 ETF（KRE）", "12/03 收 67.02", "當日 -2%、當月 -3%、前月 -4%、當年度 +3%"], "xlv": ["醫療保健類股 ETF（XLV）", "12/03 收 182.52", "當日 -0.7%、當月 -0.4%、前月 -0.8%、當年度 +18%"], "xlre": ["不動產類股 ETF（XLRE）", "12/03 收 43.89", "當日 +0.2%、當月 +0.5%、前月 +1%、當年度 +9%"]}, "edge": {"oil>xle": "ok", "oil>xly": "ok", "dxy>xlb": "ok", "dxy>xlk": "ok", "us10y>itb": "ok", "us10y>xlre": "ok", "us10y>igv": "ok", "us10y>xlf": "ok", "xlf>kre": "ok", "xlc>smh": "ok", "smh>xlk": "ok", "smh>xlu": "ok", "smh>xli": "ok", "igv>xlk": "ok", "itb>xly": "ok", "xlp>xlv": "ok"}, "conclusion": ["當月美債 10 年 +15bp、原油 +2%、美元指數 +0.6%", "半導體 +4%、資訊科技 +3%、軟體 +4%；金融 -0.5%、不動產 +0.5%", "漲幅前三：半導體 +4%、軟體 +4%、資訊科技 +3%", "跌幅前三：區域銀行 -3%、住宅營建 -2%、通訊服務 -0.6%", "各關係方向與常態一致，無明顯背離"], "story": ["AI 主線：通訊服務 -0.6% → 半導體 +4% → 資訊科技 +3%，帶動公用事業 +3%、工業 +3%", "利率：美債 10 年 +15bp，對住宅營建 -2%、不動產 +0.5%、軟體 +4% 為反向，對金融 -0.5% 為同向", "油價：原油 +2% → 能源 +1.0%；非必需消費 +0.4%", "美元：美元指數 +0.6%，原物料 +0.7%", "防禦：必需消費 +0.5%、醫療保健 -0.4%；區域銀行 -3%"]}, {"key": "prev", "label": "前月", "short": "前月", "note": "前月：11 月整月（11 月底對前月底）", "sub": {"oil": "-21%", "us10y": "-1bp", "dxy": "+2%", "xle": "-11%", "xlb": "-2%", "xli": "-0.3%", "xlu": "+0.3%", "smh": "-14%", "xlk": "-10%", "igv": "-5%", "xlc": "+9%", "xly": "+4%", "xlp": "+2%", "itb": "+4%", "xlf": "+0.6%", "kre": "-4%", "xlv": "-0.8%", "xlre": "+1%"}, "cls": {"oil": "dn", "us10y": "dn", "dxy": "up", "xle": "dn", "xlb": "dn", "xli": "dn", "xlu": "up", "smh": "dn", "xlk": "dn", "igv": "dn", "xlc": "up", "xly": "up", "xlp": "up", "itb": "up", "xlf": "up", "kre": "dn", "xlv": "dn", "xlre": "up"}, "points": {"oil": ["原油期貨近月", "12/03 收 84.36", "當日 -3%、當月 +2%、前月 -21%、當年度 +47%"], "us10y": ["10 年期公債殖利率", "12/03 收 5.08%", "當日 0bp、當月 +15bp、前月 -1bp、當年度 +91bp"], "dxy": ["美元兌一籃子貨幣", "12/03 收 105.04", "當日 +0.2%、當月 +0.6%、前月 +2%、當年度 +7%"], "xle": ["能源類股 ETF（XLE）", "12/03 收 62.83", "當日 -1%、當月 +1.0%、前月 -11%、當年度 +41%"], "xlb": ["原物料類股 ETF（XLB）", "12/03 收 52.20", "當日 +1%、當月 +0.7%、前月 -2%、當年度 +15%"], "xli": ["工業類股 ETF（XLI）", "12/03 收 172.30", "當日 +0.8%、當月 +3%、前月 -0.3%、當年度 +11%"], "xlu": ["公用事業類股 ETF（XLU），含電力", "12/03 收 44.65", "當日 +0.3%、當月 +3%、前月 +0.3%、當年度 +5%"], "smh": ["半導體 ETF（SMH）", "12/03 收 469.17", "當日 +3%、當月 +4%、前月 -14%、當年度 +30%"], "xlk": ["資訊科技類股 ETF（XLK）", "12/03 收 167.09", "當日 +2%、當月 +3%、前月 -10%、當年度 +16%"], "igv": ["軟體 ETF（IGV）", "12/03 收 102.25", "當日 +2%、當月 +4%、前月 -5%、當年度 -3%"], "xlc": ["通訊服務類股 ETF（XLC），含 Alphabet、Meta", "12/03 收 108.63", "當日 -2%、當月 -0.6%、前月 +9%、當年度 -8%"], "xly": ["非必需消費類股 ETF（XLY）", "12/03 收 120.77", "當日 -0.5%、當月 +0.4%、前月 +4%、當年度 +1%"], "xlp": ["必需消費類股 ETF（XLP）", "12/03 收 91.70", "當日 0%、當月 +0.5%、前月 +2%、當年度 +18%"], "itb": ["住宅營建 ETF（ITB）", "12/03 收 94.63", "當日 +0.1%、當月 -2%、前月 +4%、當年度 -2%"], "xlf": ["金融類股 ETF（XLF）", "12/03 收 56.60", "當日 -1%、當月 -0.5%、前月 +0.6%、當年度 +3%"], "kre": ["區域銀行 ETF（KRE）", "12/03 收 67.02", "當日 -2%、當月 -3%、前月 -4%、當年度 +3%"], "xlv": ["醫療保健類股 ETF（XLV）", "12/03 收 182.52", "當日 -0.7%、當月 -0.4%、前月 -0.8%、當年度 +18%"], "xlre": ["不動產類股 ETF（XLRE）", "12/03 收 43.89", "當日 +0.2%、當月 +0.5%、前月 +1%、當年度 +9%"]}, "edge": {"oil>xle": "ok", "oil>xly": "ok", "dxy>xlb": "ok", "dxy>xlk": "ok", "us10y>itb": "ok", "us10y>xlre": "ok", "us10y>igv": "div", "us10y>xlf": "ok", "xlf>kre": "ok", "xlc>smh": "div", "smh>xlk": "ok", "smh>xlu": "div", "smh>xli": "ok", "igv>xlk": "ok", "itb>xly": "ok", "xlp>xlv": "ok"}, "conclusion": ["前月美債 10 年 -1bp、原油 -21%、美元指數 +2%", "半導體 -14%、資訊科技 -10%、軟體 -5%；金融 +0.6%、不動產 +1%", "漲幅前三：通訊服務 +9%、非必需消費 +4%、住宅營建 +4%", "跌幅前三：WTI 原油 -21%、半導體 -14%、能源 -11%", "背離：美債 10 年 -1bp 與 軟體 -5%（折現壓力）；通訊服務 +9% 與 半導體 -14%（AI 資本支出）；半導體 -14% 與 公用事業 +0.3%（電力需求）"], "story": ["AI 主線：通訊服務 +9% → 半導體 -14% → 資訊科技 -10%，帶動公用事業 +0.3%、工業 -0.3%", "利率：美債 10 年 -1bp，對住宅營建 +4%、不動產 +1%、軟體 -5% 為反向，對金融 +0.6% 為同向", "油價：原油 -21% → 能源 -11%；非必需消費 +4%", "美元：美元指數 +2%，原物料 -2%", "防禦：必需消費 +2%、醫療保健 -0.8%；區域銀行 -4%"]}, {"key": "year", "label": "當年度", "short": "當年度", "note": "當年度：2026 年以來（對 2025 年底收盤）", "sub": {"oil": "+47%", "us10y": "+91bp", "dxy": "+7%", "xle": "+41%", "xlb": "+15%", "xli": "+11%", "xlu": "+5%", "smh": "+30%", "xlk": "+16%", "igv": "-3%", "xlc": "-8%", "xly": "+1%", "xlp": "+18%", "itb": "-2%", "xlf": "+3%", "kre": "+3%", "xlv": "+18%", "xlre": "+9%"}, "cls": {"oil": "up", "us10y": "up", "dxy": "up", "xle": "up", "xlb": "up", "xli": "up", "xlu": "up", "smh": "up", "xlk": "up", "igv": "dn", "xlc": "dn", "xly": "up", "xlp": "up", "itb": "dn", "xlf": "up", "kre": "up", "xlv": "up", "xlre": "up"}, "points": {"oil": ["原油期貨近月", "12/03 收 84.36", "當日 -3%、當月 +2%、前月 -21%、當年度 +47%"], "us10y": ["10 年期公債殖利率", "12/03 收 5.08%", "當日 0bp、當月 +15bp、前月 -1bp、當年度 +91bp"], "dxy": ["美元兌一籃子貨幣", "12/03 收 105.04", "當日 +0.2%、當月 +0.6%、前月 +2%、當年度 +7%"], "xle": ["能源類股 ETF（XLE）", "12/03 收 62.83", "當日 -1%、當月 +1.0%、前月 -11%、當年度 +41%"], "xlb": ["原物料類股 ETF（XLB）", "12/03 收 52.20", "當日 +1%、當月 +0.7%、前月 -2%、當年度 +15%"], "xli": ["工業類股 ETF（XLI）", "12/03 收 172.30", "當日 +0.8%、當月 +3%、前月 -0.3%、當年度 +11%"], "xlu": ["公用事業類股 ETF（XLU），含電力", "12/03 收 44.65", "當日 +0.3%、當月 +3%、前月 +0.3%、當年度 +5%"], "smh": ["半導體 ETF（SMH）", "12/03 收 469.17", "當日 +3%、當月 +4%、前月 -14%、當年度 +30%"], "xlk": ["資訊科技類股 ETF（XLK）", "12/03 收 167.09", "當日 +2%、當月 +3%、前月 -10%、當年度 +16%"], "igv": ["軟體 ETF（IGV）", "12/03 收 102.25", "當日 +2%、當月 +4%、前月 -5%、當年度 -3%"], "xlc": ["通訊服務類股 ETF（XLC），含 Alphabet、Meta", "12/03 收 108.63", "當日 -2%、當月 -0.6%、前月 +9%、當年度 -8%"], "xly": ["非必需消費類股 ETF（XLY）", "12/03 收 120.77", "當日 -0.5%、當月 +0.4%、前月 +4%、當年度 +1%"], "xlp": ["必需消費類股 ETF（XLP）", "12/03 收 91.70", "當日 0%、當月 +0.5%、前月 +2%、當年度 +18%"], "itb": ["住宅營建 ETF（ITB）", "12/03 收 94.63", "當日 +0.1%、當月 -2%、前月 +4%、當年度 -2%"], "xlf": ["金融類股 ETF（XLF）", "12/03 收 56.60", "當日 -1%、當月 -0.5%、前月 +0.6%、當年度 +3%"], "kre": ["區域銀行 ETF（KRE）", "12/03 收 67.02", "當日 -2%、當月 -3%、前月 -4%、當年度 +3%"], "xlv": ["醫療保健類股 ETF（XLV）", "12/03 收 182.52", "當日 -0.7%、當月 -0.4%、前月 -0.8%、當年度 +18%"], "xlre": ["不動產類股 ETF（XLRE）", "12/03 收 43.89", "當日 +0.2%、當月 +0.5%、前月 +1%、當年度 +9%"]}, "edge": {"oil>xle": "ok", "oil>xly": "div", "dxy>xlb": "div", "dxy>xlk": "div", "us10y>itb": "ok", "us10y>xlre": "ok", "us10y>igv": "ok", "us10y>xlf": "ok", "xlf>kre": "ok", "xlc>smh": "div", "smh>xlk": "ok", "smh>xlu": "ok", "smh>xli": "ok", "igv>xlk": "div", "itb>xly": "ok", "xlp>xlv": "ok"}, "conclusion": ["當年度美債 10 年 +91bp、原油 +47%、美元指數 +7%", "半導體 +30%、資訊科技 +16%、軟體 -3%；金融 +3%、不動產 +9%", "漲幅前三：WTI 原油 +47%、能源 +41%、半導體 +30%", "跌幅前三：通訊服務 -8%、軟體 -3%、住宅營建 -2%", "背離：WTI 原油 +47% 與 非必需消費 +1%（消費成本）；美元指數 +7% 與 原物料 +15%（原物料計價）；美元指數 +7% 與 資訊科技 +16%（海外營收）"], "story": ["AI 主線：通訊服務 -8% → 半導體 +30% → 資訊科技 +16%，帶動公用事業 +5%、工業 +11%", "利率：美債 10 年 +91bp，對住宅營建 -2%、不動產 +9%、軟體 -3% 為反向，對金融 +3% 為同向", "油價：原油 +47% → 能源 +41%；非必需消費 +1%", "美元：美元指數 +7%，原物料 +15%", "防禦：必需消費 +18%、醫療保健 +18%；區域銀行 +3%"]}]}</script><script>var UID="rmf2bced65";
+(function(){
+const R=document.getElementById(UID),D=JSON.parse(R.querySelector('script[type="application/json"]').textContent);
+const svg=R.querySelector('svg'),panel=R.querySelector('.panel');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byId={};D.nodes.forEach(n=>byId[n.id]=n);
+const tint=t=>esc(t).replace(/([+-]\d[\d,.]*(?:%|bp))|((?:貶|升)\d[\d.]*%)/g,(m,a,b)=>{if(!parseFloat((a||b).replace(/[^\d.]/g,'')))return m;const up=a?a[0]==='+':b[0]==='升';return `<span class="${up?'up':'dn'}">${m}</span>`});
+let P={},BW=184,BH=48,mob=null;
+function layoutDesk(){
+ const W=1340,NC=D.cols.length,COLW=W/NC,GAP=84,TOP=100;BW=Math.min(184,COLW-60);BH=48;
+ const cnt=D.cols.map(()=>[0,0]);D.nodes.forEach(n=>cnt[n.col][n.band]++);
+ const maxTop=Math.max(1,...cnt.map(c=>c[0])),maxBot=Math.max(0,...cnt.map(c=>c[1]));
+ const TWTOP=TOP+maxTop*GAP+60,H=maxBot?TWTOP+maxBot*GAP+10:TOP+maxTop*GAP+10;
+ const idx=D.cols.map(()=>[0,0]);P={};
+ D.nodes.forEach(n=>{const i=idx[n.col][n.band]++;P[n.id]={x:COLW*n.col+COLW/2,y:(n.band?TWTOP:TOP)+i*GAP+BH/2}});
+ let bg='';
+ if(maxBot)bg+=`<rect x="0" y="${TWTOP-44}" width="${W}" height="${H-TWTOP+44}" fill="var(--band)"/><text class="bandtxt" x="12" y="${TWTOP-22}">${esc(D.bands[1])}</text>`;
+ bg+=`<text class="bandtxt" x="12" y="${TOP-30}">${esc(D.bands[0])}</text>`;
+ D.cols.forEach((c,i)=>bg+=`<text class="colhead" x="${COLW*i+COLW/2}" y="36" text-anchor="middle" fill="var(--c${i})">${esc(c)}</text>`);
+ return [W,H,bg];
+}
+function layoutMob(){ // 手機：五欄改成上下堆疊的區段，每段兩欄方塊；下半帶方塊用淡底
+ const W=380,XS=[100,280],RG=68,HG=40;BW=164;BH=50;P={};let y=8,bg='';
+ D.cols.forEach((c,ci)=>{
+  bg+=`<text class="colhead" x="12" y="${y+22}" fill="var(--c${ci})">${esc(c)}</text>`;y+=HG;
+  [0,1].forEach(b=>{const ns=D.nodes.filter(n=>n.col===ci&&n.band===b);if(!ns.length)return;
+   if(b===1){bg+=`<text class="bandtxt" x="12" y="${y+10}">${esc(D.bands[1])}</text>`;y+=22}
+   ns.forEach((n,i)=>{P[n.id]={x:XS[i%2],y:y+Math.floor(i/2)*RG+BH/2}});
+   y+=Math.ceil(ns.length/2)*RG;});
+  y+=14;});
+ return [W,y,bg];
+}
+function path(a,b){const A=P[a],B=P[b];
+ if(!mob){
+  if(byId[a].col===byId[b].col&&Math.abs(A.x-B.x)<1){
+   if(Math.abs(A.y-B.y)<=85){const d=B.y>A.y?1:-1;return[`M${A.x},${A.y+d*BH/2} L${B.x},${B.y-d*BH/2}`,A.x+6,(A.y+B.y)/2+4,'start']}
+   const x=A.x+BW/2,bx=x+46;return[`M${x},${A.y} C${bx},${A.y} ${bx},${B.y} ${x},${B.y}`,bx-8,(A.y+B.y)/2+4,'start']}
+  const r=B.x>A.x,x1=A.x+(r?BW/2:-BW/2),x2=B.x+(r?-BW/2:BW/2),m=(x1+x2)/2;
+  return[`M${x1},${A.y} C${m},${A.y} ${m},${B.y} ${x2},${B.y}`,x2+(r?-8:8),B.y-8,r?'end':'start']}
+ if(Math.abs(A.y-B.y)<2){const r=B.x>A.x,x1=A.x+(r?BW/2:-BW/2),x2=B.x+(r?-BW/2:BW/2);
+  return[`M${x1},${A.y} L${x2},${B.y}`,(x1+x2)/2,A.y-6,'middle']}
+ const d=B.y>A.y?1:-1,y1=A.y+d*BH/2,y2=B.y-d*BH/2,dy=Math.max(24,Math.abs(y2-y1)/2)*d;
+ if(Math.abs(A.x-B.x)<1&&Math.abs(B.y-A.y)>80){const sx=A.x<190?-1:1,x=A.x+sx*BW/2,bx=x+sx*14;
+  return[`M${x},${A.y} C${bx},${A.y} ${bx},${B.y} ${x},${B.y}`,bx,(A.y+B.y)/2,sx<0?'start':'end']}
+ return[`M${A.x},${y1} C${A.x},${y1+dy} ${B.x},${y2-dy} ${B.x},${y2}`,(A.x+B.x)/2,(y1+y2)/2,'middle']}
+function draw(){
+ const m=R.clientWidth<700;if(m===mob)return;mob=m;R.classList.toggle('mob',m);
+ const [W,H,bg]=m?layoutMob():layoutDesk();
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let s='<defs>'+[['',"var(--line)"],['3',"var(--w3)"],['2',"var(--w2)"],['d',"var(--div)"]].map(([k,c])=>`<marker id="${UID}ar${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('')+'</defs>'+bg;
+ D.edges.forEach(e=>{const[d,tx,ty,an]=path(e.a,e.b);
+  const w=e.w||2;s+=`<g class="edge w${w}" data-w="${w}" data-k="${e.a}>${e.b}" data-a="${e.a}" data-b="${e.b}"><path d="${d}" marker-end="url(#${UID}ar${w===1?'':w})"/><text x="${tx}" y="${ty}" text-anchor="${an}">${esc(e.label)}</text></g>`});
+ D.nodes.forEach(n=>{const p=P[n.id];
+  s+=`<g class="node${m&&n.band?' lo':''}" data-id="${n.id}"><rect x="${p.x-BW/2}" y="${p.y-BH/2}" width="${BW}" height="${BH}" rx="9" stroke="var(--c${n.col})"/>
+  <text class="n1" x="${p.x}" y="${p.y-3}" text-anchor="middle">${esc(n.name)}</text><text class="n2" x="${p.x}" y="${p.y+16}" text-anchor="middle">${esc(n.sub||'')}</text></g>`});
+ svg.innerHTML=s;
+ if(typeof applyPeriod==='function')applyPeriod();
+}
+var per=D.periods&&D.periods.length?D.periods[0]:null,cur=null;
+const PN=()=>per?(per.short||per.label.replace('當年度','當年')):'本期';const stateTxt={ok:'符合',div:'背離'};
+function applyPeriod(){
+ if(!per)return;
+ R.querySelector('.note').textContent=per.note||'';
+ {const ch=R.querySelector('.concl h3');if(ch)ch.textContent=PN()+'結論';}{const cu=R.querySelector('.concl ul');if(cu)cu.innerHTML=(per.conclusion||[]).map(x=>`<li>${tint(x)}</li>`).join('');}
+ R.querySelector('.story ol').innerHTML=(per.story||[]).map(x=>`<li>${tint(x)}</li>`).join('');
+ svg.querySelectorAll('.node').forEach(g=>{const id=g.dataset.id,t=(per.sub||{})[id];
+  if(t!==undefined)g.querySelector('.n2').textContent=t;
+  g.classList.remove('up','dn');const c=(per.cls||{})[id];if(c)g.classList.add(c)});
+ shade();
+ svg.querySelectorAll('.edge').forEach(g=>{const dv=(per.edge||{})[g.dataset.k]==='div',w=g.dataset.w;g.classList.toggle('div',dv);g.querySelector('path').setAttribute('marker-end',`url(#${UID}ar${dv?'d':(w==='1'?'':w)})`)});
+ R.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('on',b.dataset.p===per.key));
+ if(cur){const c=cur;cur=null;show(c)}
+}
+function shade(){ // 2026-12-04 用戶「區塊顏色依照漲跌決定深淺」「漲紅跌綠」：依副標上的帶正負號（或升／貶）數字上色，0 或持平不上色；深淺＝幅度/本期最大幅度
+ const vals={};svg.querySelectorAll('.node').forEach(g=>{const t=g.querySelector('.n2').textContent;
+  const m=t.match(/([+\-]|升|貶)\s*(\d[\d,]*\.?\d*)\s*(%|bp)/);g.classList.remove('up','dn');
+  if(!m){const c=(per.cls||{})[g.dataset.id];if(c&&!/持平/.test(t))g.classList.add(c);return}
+  let v=parseFloat(m[2].replace(/,/g,''));if(m[3]==='bp')v=v/10;if(!v)return;
+  const up=m[1]==='+'||m[1]==='升';g.classList.add(up?'up':'dn');vals[g.dataset.id]=[up?'up':'dn',v]});
+ const mx=Math.max(0,...Object.values(vals).map(x=>x[1]));
+ svg.querySelectorAll('.node').forEach(g=>{const r=g.querySelector('rect'),x=vals[g.dataset.id];
+  if(!x||!mx){r.style.fill='';g.classList.remove('deep');return}
+  const a=.06+.5*Math.min(1,x[1]/mx);r.style.fill=x[0]==='up'?`rgba(214,48,39,${a.toFixed(2)})`:`rgba(30,150,80,${a.toFixed(2)})`;g.classList.toggle('deep',a>.4)});
+}
+function pts(id){return (per&&per.points&&per.points[id])||byId[id].points||[]}
+const wTxt={3:'重要性高',2:'重要性中',1:'重要性低'};
+function rel(e){const st=per&&per.edge?per.edge[e.a+'>'+e.b]:null;return e.label+'・'+wTxt[e.w||2]+(st?'・'+PN()+stateTxt[st]:'')}
+function show(id){
+ if(cur===id||id===null){cur=null;svg.querySelectorAll('.dim,.hi,.sel').forEach(x=>x.classList.remove('dim','hi','sel'));panel.classList.remove('on');return}
+ cur=id;const nb=new Set([id]);
+ svg.querySelectorAll('.edge').forEach(g=>{const on=g.dataset.a===id||g.dataset.b===id;g.classList.toggle('hi',on);g.classList.toggle('dim',!on);
+  if(on){nb.add(g.dataset.a);nb.add(g.dataset.b)}});
+ svg.querySelectorAll('.node').forEach(g=>{g.classList.toggle('dim',!nb.has(g.dataset.id));g.classList.toggle('sel',g.dataset.id===id)});
+ const n=byId[id],sub=(per&&per.sub&&per.sub[id])||n.sub||'';
+ const up=D.edges.filter(e=>e.b===id).sort((x,y)=>(y.w||2)-(x.w||2)).map(e=>`<li>${esc(byId[e.a].name)} →（${esc(rel(e))}）→ 本項</li>`).join('');
+ const dn=D.edges.filter(e=>e.a===id).sort((x,y)=>(y.w||2)-(x.w||2)).map(e=>`<li>本項 →（${esc(rel(e))}）→ ${esc(byId[e.b].name)}</li>`).join('');
+ panel.classList.add('on');
+ panel.innerHTML=`<button class="x">×</button><h2>${esc(n.name)}</h2><div class="tag">${esc(D.cols[n.col])}・${esc(D.bands[n.band])}${sub?'・'+esc(sub):''}${per?'・'+esc(per.label):''}</div>`+
+  `<ul>${pts(id).map(x=>`<li>${tint(x)}</li>`).join('')}</ul>`+
+  (up?`<div class="rel"><b>從哪裡來</b><ul>${up}</ul></div>`:'')+(dn?`<div class="rel"><b>影響到誰</b><ul>${dn}</ul></div>`:'');
+ panel.querySelector('.x').onclick=()=>show(null);
+}
+const inF=(()=>{try{return window.self!==window.top}catch(e){return true}})();if(inF)R.classList.add('inframe');
+svg.addEventListener('click',ev=>{const g=ev.target.closest('.node');if(g){show(g.dataset.id);if(inF&&cur)try{panel.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}});
+R.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{per=D.periods.find(p=>p.key===b.dataset.p);applyPeriod()});
+draw();applyPeriod();
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
+})();
+</script></div></div></body></html>
